@@ -1,0 +1,25 @@
+import React from "react";
+import Header from "./components/Header";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Contact from "./components/Contact";
+import EducationExperience from "./components/EducationExperience";
+import "./App.css";
+import "slick-carousel/slick/slick.css"; 
+import "slick-carousel/slick/slick-theme.css";
+
+function App() {
+  return (
+    <div className="App" style={{ backgroundColor: "#121212", color: "#ffffff" }}>
+      <Header />
+      <main>
+        <About />
+        <Skills />
+        <EducationExperience />
+        <Contact />
+      </main>
+    </div>
+  );
+}
+
+export default App;
