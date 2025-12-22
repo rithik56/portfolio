@@ -8,6 +8,7 @@ import "./App.css";
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
       </main>
     </div>
     <Analytics />
+    <SpeedInsights />
     </>
    
   );
