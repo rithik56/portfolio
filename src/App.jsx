@@ -7,10 +7,12 @@ import EducationExperience from "./components/EducationExperience";
 import "./App.css";
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
+import { Analytics } from '@vercel/analytics/react';
 
 function App() {
   return (
-    <div className="App" style={{ backgroundColor: "#121212", color: "#ffffff" }}>
+    <>
+     <div className="App" style={{ backgroundColor: "#121212", color: "#ffffff" }}>
       <Header />
       <main>
         <About />
@@ -19,6 +21,9 @@ function App() {
         <Contact />
       </main>
     </div>
+    <Analytics />
+    </>
+   
   );
 }
 
