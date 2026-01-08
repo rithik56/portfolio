@@ -1,7 +1,9 @@
 // Skills.jsx
 import React from "react";
-import { Box, Grid, Card, CardContent, Typography } from "@mui/material";
-import Express from "../assets/express.svg"; // Import Express.js logo
+import { useInView } from "react-intersection-observer";
+import { Box, Grid, Card, CardContent, Typography, Chip } from "@mui/material";
+import Express from "../assets/express.svg";
+import { motion } from "framer-motion";
 
 const skillData = [
   // Primary Frontend Skills
@@ -17,53 +19,163 @@ const skillData = [
   { name: "Node.js", img: "https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg" },
   { name: "Express.js", img: Express},
   { name: "MongoDB", img: "https://cdn.worldvectorlogo.com/logos/mongodb-icon-1.svg" },
-  { name: "C++", img: "https://cdn.worldvectorlogo.com/logos/c.svg" },
-  { name: "Git", img: "https://cdn.worldvectorlogo.com/logos/git-icon.svg" },
-  { name: "Parcel", img: "https://parceljs.org/avatar.b7247da7.avif" },
-  { name: "RSBuild", img: "https://assets.rspack.rs/rsbuild/rsbuild-logo.svg" },
+  // { name: "C++", img: "https://cdn.worldvectorlogo.com/logos/c.svg" },
+  // { name: "Git", img: "https://cdn.worldvectorlogo.com/logos/git-icon.svg" },
+  // { name: "Parcel", img: "https://parceljs.org/avatar.b7247da7.avif" },
+  // { name: "RSBuild", img: "https://assets.rspack.rs/rsbuild/rsbuild-logo.svg" },
 ];
 
 
 
 const Skills = () => {
+  const [ref, inView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { 
+      opacity: 0, 
+      y: 30,
+      scale: 0.8
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut",
+      },
+    },
+  };
+
   return (
-    <Box sx={{ bgcolor: "#121212", py: 6, px: 3 }}>
-      <Typography variant="h4" color="white" sx={{ mb: 4, textAlign: "center" }}>
-        My Skills
-      </Typography>
-      <Grid container spacing={3} justifyContent="center">
-        {skillData.map((skill, index) => (
-            <Card
-              key={index}
-              sx={{
-                bgcolor: "#1E1E1E",
-                color: "white",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                py: 3,
-                px: 1,
-                textAlign: "center",
-                height: "100%",
-                width: 150,
-              }}
-              elevation={4}
-            >
-              <img
-                src={skill.img}
-                alt={skill.name}
-                style={{ width: "50px", height: "50px", marginBottom: "12px" }}
-              />
-              <CardContent sx={{ padding: "0 !important"  }}>
-                <Typography variant="body1" sx={{ fontWeight: "bold" }}>
-                  {skill.name}
-                </Typography>
-              </CardContent>
-            </Card>
-          // </Grid>
-        ))}
-      </Grid>
+    <Box 
+      ref={ref}
+      sx={{ 
+        bgcolor: "#121212", 
+        py: { xs: 4, md: 8 }, 
+        px: 3,
+        minHeight: "80vh",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+      }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: -30 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: -30 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <Typography 
+          variant="h3" 
+          color="primary" 
+          sx={{ 
+            mb: 2, 
+            textAlign: "center",
+            fontWeight: "bold",
+            fontSize: { xs: "2rem", md: "3rem" },
+          }}
+        >
+          Technical Skills
+        </Typography>
+        <Typography
+          variant="h6"
+          color="text.secondary"
+          sx={{ 
+            textAlign: "center", 
+            mb: 6,
+            fontSize: { xs: "1rem", md: "1.25rem" },
+          }}
+        >
+          Technologies I work with
+        </Typography>
+      </motion.div>
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate={inView ? "visible" : "hidden"}
+        style={{ width: "100%" }}
+      >
+        <Grid container spacing={3} justifyContent="center">
+          {skillData.map((skill, index) => (
+            <Grid item xs={6} sm={4} md={3} lg={2} key={index}>
+              <motion.div
+                variants={itemVariants}
+                whileHover={{ 
+                  scale: 1.05,
+                  y: -5,
+                  transition: { duration: 0.3 }
+                }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Card
+                  sx={{
+                    bgcolor: "#1E1E1E",
+                    color: "white",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    py: 3,
+                    px: 2,
+                    textAlign: "center",
+                    height: "100%",
+                    borderRadius: 3,
+                    border: "1px solid rgba(144, 202, 249, 0.1)",
+                    transition: "all 0.3s ease",
+                    "&:hover": {
+                      backgroundColor: "#2d2d2d",
+                      boxShadow: "0 8px 32px rgba(144, 202, 249, 0.2)",
+                      borderColor: "rgba(144, 202, 249, 0.3)",
+                    },
+                  }}
+                  elevation={0}
+                >
+                  <motion.div
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <img
+                      src={skill.img}
+                      alt={skill.name}
+                      style={{ 
+                        width: "60px", 
+                        height: "60px", 
+                        marginBottom: "16px",
+                        filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.3))"
+                      }}
+                    />
+                  </motion.div>
+                  <CardContent sx={{ padding: "0 !important" }}>
+                    <Typography 
+                      variant="body1" 
+                      sx={{ 
+                        fontWeight: "bold",
+                        fontSize: "0.9rem",
+                      }}
+                    >
+                      {skill.name}
+                    </Typography>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </Grid>
+          ))}
+        </Grid>
+      </motion.div>
     </Box>
   );
 };

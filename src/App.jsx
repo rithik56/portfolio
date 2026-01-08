@@ -2,8 +2,10 @@ import React from "react";
 import Header from "./components/Header";
 import About from "./components/About";
 import Skills from "./components/Skills";
+import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import EducationExperience from "./components/EducationExperience";
+import AnimatedBackground from "./components/AnimatedBackground";
 import "./App.css";
 import "slick-carousel/slick/slick.css"; 
 import "slick-carousel/slick/slick-theme.css";
@@ -14,10 +16,12 @@ function App() {
   return (
     <>
      <div className="App" style={{ backgroundColor: "#121212", color: "#ffffff" }}>
+      <AnimatedBackground />
       <Header />
       <main>
         <About />
         <Skills />
+        {/* <Projects /> */}
         <EducationExperience />
         <Contact />
       </main>
@@ -25,8 +29,7 @@ function App() {
     <Analytics />
     <SpeedInsights />
     </>
-   
-  );
+   );
 }
 
 export default App;

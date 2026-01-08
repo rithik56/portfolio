@@ -1,5 +1,7 @@
 import React from "react";
-import { Grid, Card, CardContent, Typography, Box } from "@mui/material";
+import { useInView } from "react-intersection-observer";
+import { Grid, Card, CardContent, Typography, Box, Chip } from "@mui/material";
+import { motion } from "framer-motion";
 
 const educationData = [
   {
@@ -46,75 +48,253 @@ const experienceData = [
 ];
 
 const EducationExperience = () => {
+  const [ref, inView] = useInView({
+    threshold: 0.1,
+    triggerOnce: true,
+  });
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { 
+      opacity: 0, 
+      x: -50,
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut",
+      },
+    },
+  };
+
   return (
-    <Box sx={{ backgroundColor: "#121212", color: "#fff", p: 4 }}>
-      <Grid container spacing={4} alignItems="flex-start">
+    <Box 
+      ref={ref}
+      sx={{ 
+        backgroundColor: "#121212", 
+        color: "#fff", 
+        p: { xs: 4, md: 8 },
+        minHeight: "80vh",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+      }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: -30 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: -30 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <Typography 
+          variant="h3" 
+          align="center" 
+          sx={{ 
+            color: "#90caf9", 
+            fontWeight: "bold",
+            mb: 6,
+            fontSize: { xs: "2rem", md: "3rem" },
+          }}
+        >
+          Education & Experience
+        </Typography>
+      </motion.div>
+
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate={inView ? "visible" : "hidden"}
+        style={{ width: "100%" }}
+      >
+      <Grid container spacing={6} alignItems="flex-start">
         {/* Education */}
         <Grid item xs={12} md={6}>
-          <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-            Education
-          </Typography>
-          {educationData.map((edu, index) => (
-            <Card
-              key={index}
-              sx={{
-                backgroundColor: "#1e1e1e",
-                color: "#fff",
-                mb: 2,
-                p: 2,
-                width: "100%",
-                boxSizing: "border-box",
+          <motion.div
+            variants={itemVariants}
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+          >
+            <Typography 
+              variant="h4" 
+              gutterBottom 
+              sx={{ 
+                fontWeight: "bold",
+                color: "#90caf9",
+                mb: 4,
+                fontSize: { xs: "1.5rem", md: "2rem" },
               }}
             >
-              <CardContent>
-                <Typography variant="subtitle1" sx={{ fontWeight: "bold" }}>
-                  {edu.degree} - 8.6 CGPA
-                </Typography>
-                <Typography variant="body2">{edu.institute}</Typography>
-                <Typography variant="body2">
-                  {edu.location} | {edu.duration}
-                </Typography>
-              </CardContent>
-            </Card>
+              Education
+            </Typography>
+          </motion.div>
+          {educationData.map((edu, index) => (
+            <motion.div
+              key={index}
+              variants={itemVariants}
+              initial="hidden"
+              animate={inView ? "visible" : "hidden"}
+              transition={{ delay: index * 0.2 }}
+              whileHover={{ 
+                scale: 1.02,
+                transition: { duration: 0.3 }
+              }}
+            >
+              <Card
+                sx={{
+                  backgroundColor: "#1e1e1e",
+                  color: "#fff",
+                  mb: 3,
+                  p: 3,
+                  width: "100%",
+                  boxSizing: "border-box",
+                  borderRadius: 4,
+                  border: "1px solid rgba(144, 202, 249, 0.1)",
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    backgroundColor: "#2d2d2d",
+                    boxShadow: "0 8px 32px rgba(144, 202, 249, 0.1)",
+                    borderColor: "rgba(144, 202, 249, 0.3)",
+                  },
+                }}
+                elevation={0}
+              >
+                <CardContent sx={{ p: 0 }}>
+                  <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", mb: 2 }}>
+                    <Typography variant="h6" sx={{ fontWeight: "bold", color: "#90caf9" }}>
+                      {edu.degree}
+                    </Typography>
+                    <Chip
+                      label="8.6 CGPA"
+                      size="small"
+                      sx={{
+                        backgroundColor: "rgba(144, 202, 249, 0.2)",
+                        color: "#90caf9",
+                        fontWeight: "bold",
+                      }}
+                    />
+                  </Box>
+                  <Typography variant="body1" sx={{ mb: 1, fontWeight: "500" }}>
+                    {edu.institute}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    {edu.location} • {edu.duration}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </Grid>
 
         {/* Experience */}
         <Grid item xs={12} md={6}>
-          <Typography variant="h5" gutterBottom sx={{ fontWeight: "bold" }}>
-            Experience
-          </Typography>
-          {experienceData.map((exp, index) => (
-            <Card
-              key={index}
-              sx={{
-                backgroundColor: "#1e1e1e",
-                color: "#fff",
-                mb: 2,
-                p: 2,
-                width: "100%",
-                boxSizing: "border-box",
+          <motion.div
+            variants={itemVariants}
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+            transition={{ delay: 0.3 }}
+          >
+            <Typography 
+              variant="h4" 
+              gutterBottom 
+              sx={{ 
+                fontWeight: "bold",
+                color: "#90caf9",
+                mb: 4,
+                fontSize: { xs: "1.5rem", md: "2rem" },
               }}
             >
-              <CardContent sx={{p: '0 !important' }}>
-                <Typography variant="subtitle1" sx={{ fontWeight: "bold" }}>
-                  {exp.role} @ {exp.company}
-                </Typography>
-                <Typography variant="body2">
-                  {exp.location} | {exp.duration}
-                </Typography>
-                <ul style={{ paddingLeft: "1.2rem", marginTop: "0.5rem", marginBottom: '0 !important' }}>
-                  {exp.details.map((detail, i) => (
-                    <li key={i} style={{ marginBottom: i === exp.details.length - 1 ? "0" : "0.5rem" }}>
-                      <Typography variant="body2">{detail}</Typography>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+              Experience
+            </Typography>
+          </motion.div>
+          {experienceData.map((exp, index) => (
+            <motion.div
+              key={index}
+              variants={itemVariants}
+              initial="hidden"
+              animate={inView ? "visible" : "hidden"}
+              transition={{ delay: 0.5 + index * 0.2 }}
+              whileHover={{ 
+                scale: 1.02,
+                transition: { duration: 0.3 }
+              }}
+            >
+              <Card
+                sx={{
+                  backgroundColor: "#1e1e1e",
+                  color: "#fff",
+                  mb: 3,
+                  p: 3,
+                  width: "100%",
+                  boxSizing: "border-box",
+                  borderRadius: 4,
+                  border: "1px solid rgba(144, 202, 249, 0.1)",
+                  transition: "all 0.3s ease",
+                  "&:hover": {
+                    backgroundColor: "#2d2d2d",
+                    boxShadow: "0 8px 32px rgba(144, 202, 249, 0.1)",
+                    borderColor: "rgba(144, 202, 249, 0.3)",
+                  },
+                }}
+                elevation={0}
+              >
+                <CardContent sx={{ p: 0 }}>
+                  <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", mb: 2 }}>
+                    <Typography variant="h6" sx={{ fontWeight: "bold", color: "#90caf9" }}>
+                      {exp.role}
+                    </Typography>
+                    <Chip
+                      label={exp.duration}
+                      size="small"
+                      sx={{
+                        backgroundColor: "rgba(244, 143, 177, 0.2)",
+                        color: "#f48fb1",
+                        fontWeight: "bold",
+                      }}
+                    />
+                  </Box>
+                  <Typography variant="body1" sx={{ mb: 1, fontWeight: "500" }}>
+                    {exp.company}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                    {exp.location}
+                  </Typography>
+                  <ul style={{ paddingLeft: "1.2rem", margin: 0, listStyleType: "none" }}>
+                    {exp.details.map((detail, i) => (
+                      <li key={i} style={{ marginBottom: "0.5rem", position: "relative" }}>
+                        <Typography variant="body2" sx={{ pl: 2 }}>
+                          <span style={{ 
+                            position: "absolute", 
+                            left: 0, 
+                            top: "0.5em", 
+                            width: 6, 
+                            height: 6, 
+                            backgroundColor: "#90caf9", 
+                            borderRadius: "50%",
+                            transform: "translateY(-50%)"
+                          }}></span>
+                          {detail}
+                        </Typography>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </Grid>
       </Grid>
+      </motion.div>
     </Box>
   );
 };
