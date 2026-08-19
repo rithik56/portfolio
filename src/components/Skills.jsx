@@ -6,23 +6,32 @@ import Express from "../assets/express.svg";
 import { motion } from "framer-motion";
 
 const skillData = [
-  // Primary Frontend Skills
-  { name: "React", img: "https://cdn.worldvectorlogo.com/logos/react-2.svg" },
-  { name: "Redux", img: "https://cdn.worldvectorlogo.com/logos/redux.svg" },
+  // Languages
+  { name: "JavaScript", img: "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" },
   { name: "TypeScript", img: "https://cdn.worldvectorlogo.com/logos/typescript.svg" },
+  { name: "C++", img: "https://cdn.worldvectorlogo.com/logos/c.svg" },
+  { name: "Golang", img: "https://cdn.worldvectorlogo.com/logos/go-2.svg" },
+
+  // Frontend
+  { name: "React", img: "https://cdn.worldvectorlogo.com/logos/react-2.svg" },
+  { name: "Next.js", img: "https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" },
+  { name: "Redux", img: "https://cdn.worldvectorlogo.com/logos/redux.svg" },
   { name: "Material UI", img: "https://cdn.worldvectorlogo.com/logos/material-ui-1.svg" },
   { name: "HTML5", img: "https://cdn.worldvectorlogo.com/logos/html-1.svg" },
   { name: "CSS", img: "https://cdn.worldvectorlogo.com/logos/css-3.svg" },
-  { name: "JavaScript", img: "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" },
 
-  // Secondary / Supporting Skills
+  // Backend
   { name: "Node.js", img: "https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg" },
-  { name: "Express.js", img: Express},
+  { name: "Express.js", img: Express },
+
+  // Databases
   { name: "MongoDB", img: "https://cdn.worldvectorlogo.com/logos/mongodb-icon-1.svg" },
-  // { name: "C++", img: "https://cdn.worldvectorlogo.com/logos/c.svg" },
-  // { name: "Git", img: "https://cdn.worldvectorlogo.com/logos/git-icon.svg" },
-  // { name: "Parcel", img: "https://parceljs.org/avatar.b7247da7.avif" },
-  // { name: "RSBuild", img: "https://assets.rspack.rs/rsbuild/rsbuild-logo.svg" },
+  { name: "PostgreSQL", img: "https://cdn.worldvectorlogo.com/logos/postgresql.svg" },
+
+  // Messaging / Infra
+  { name: "Apache Kafka", img: "https://cdn.worldvectorlogo.com/logos/kafka-2.svg" },
+  { name: "Docker", img: "https://cdn.worldvectorlogo.com/logos/docker.svg" },
+  { name: "Firebase", img: "https://cdn.worldvectorlogo.com/logos/firebase-2.svg" },
 ];
 
 

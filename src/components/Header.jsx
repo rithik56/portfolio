@@ -3,7 +3,6 @@ import { Box, Typography, IconButton, Tooltip } from "@mui/material";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import Leetcode from "../assets/leetcode.svg";
-import { motion } from "framer-motion";
 
 const Header = () => {
   return (
@@ -38,7 +37,7 @@ const Header = () => {
           Rithik Agarwal
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-          Driven to Learn, Focused on Impact.
+          Senior Software Engineer @ Freecharge
         </Typography>
       </motion.div>
 

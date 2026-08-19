@@ -81,7 +81,7 @@ const About = () => {
               fontSize: { xs: "1rem", md: "1.1rem" },
             }}
           >
-            I am a passionate software engineer with 4 years of experience, constantly evolving and building innovative solutions across the full stack. My journey in tech is driven by curiosity and a commitment to creating impactful digital experiences that make a difference.
+            I am a passionate Senior Software Engineer with 4 years of experience building scalable, high-performance web applications across the full stack. From owning end-to-end feature delivery to designing payment systems handling 1M+ daily transactions, I thrive on solving complex problems and creating impactful digital experiences that make a difference.
           </Typography>
           <Box sx={{ mt: 3 }}>
             <Typography 
