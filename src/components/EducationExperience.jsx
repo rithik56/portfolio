@@ -1,6 +1,7 @@
 import React from "react";
 import { useInView } from "react-intersection-observer";
 import { Grid, Card, CardContent, Typography, Box, Chip } from "@mui/material";
+import { motion } from "framer-motion";
 
 const educationData = [
   {

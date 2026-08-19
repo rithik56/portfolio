@@ -3,6 +3,7 @@ import { Box, Typography, IconButton, Tooltip } from "@mui/material";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import Leetcode from "../assets/leetcode.svg";
+import { motion } from "framer-motion";
 
 const Header = () => {
   return (

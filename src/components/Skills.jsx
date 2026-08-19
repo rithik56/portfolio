@@ -13,7 +13,7 @@ const skillData = [
   { name: "Golang", img: "https://cdn.worldvectorlogo.com/logos/go-2.svg" },
 
   // Frontend
-  { name: "React", img: "https://cdn.worldvectorlogo.com/logos/react-2.svg" },
+  { name: "React", img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
   { name: "Next.js", img: "https://cdn.worldvectorlogo.com/logos/nextjs-2.svg" },
   { name: "Redux", img: "https://cdn.worldvectorlogo.com/logos/redux.svg" },
   { name: "Material UI", img: "https://cdn.worldvectorlogo.com/logos/material-ui-1.svg" },
@@ -26,10 +26,10 @@ const skillData = [
 
   // Databases
   { name: "MongoDB", img: "https://cdn.worldvectorlogo.com/logos/mongodb-icon-1.svg" },
-  { name: "PostgreSQL", img: "https://cdn.worldvectorlogo.com/logos/postgresql.svg" },
+  { name: "PostgreSQL", img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
 
   // Messaging / Infra
-  { name: "Apache Kafka", img: "https://cdn.worldvectorlogo.com/logos/kafka-2.svg" },
+  { name: "Apache Kafka", img: "https://cdn.worldvectorlogo.com/logos/kafka.svg" },
   { name: "Docker", img: "https://cdn.worldvectorlogo.com/logos/docker.svg" },
   { name: "Firebase", img: "https://cdn.worldvectorlogo.com/logos/firebase-2.svg" },
 ];

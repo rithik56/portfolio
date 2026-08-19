@@ -83,18 +83,7 @@ const About = () => {
           >
             I am a passionate Senior Software Engineer with 4 years of experience building scalable, high-performance web applications across the full stack. From owning end-to-end feature delivery to designing payment systems handling 1M+ daily transactions, I thrive on solving complex problems and creating impactful digital experiences that make a difference.
           </Typography>
-          <Box sx={{ mt: 3 }}>
-            <Typography 
-              variant="body2" 
-              color="primary"
-              sx={{ 
-                fontStyle: "italic",
-                opacity: 0.8,
-              }}
-            >
-              "Code is my canvas, innovation is my art."
-            </Typography>
-          </Box>
+          
         </Paper>
       </motion.div>
     </Box>
