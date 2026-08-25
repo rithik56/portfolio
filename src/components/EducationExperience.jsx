@@ -41,8 +41,7 @@ const experienceData = [
       "Hardened application security by automating build-time SRI/SHA hash generation in CI/CD, eliminating unsafe-inline/unsafe-eval from the CSP to close XSS gaps.",
       "Introduced automated testing via RTL and Cypress, reducing QA-reported bugs by 30%.",
       "Mentored 2 junior engineers through code reviews and design tradeoff discussions, enabling them to independently own feature verticals.",
-      "Designed and built a Payment Gateway System in Golang, handling 1M+ daily transactions.",
-      "Built idempotent handlers and automated reconciliation jobs to ensure transaction consistency and catch/correct payment mismatches automatically.",
+      "Collaborated with the frontend core team on boilerplate improvments."
     ],
   },
   {
