@@ -41,7 +41,7 @@ const experienceData = [
       "Hardened application security by automating build-time SRI/SHA hash generation in CI/CD, eliminating unsafe-inline/unsafe-eval from the CSP to close XSS gaps.",
       "Introduced automated testing via RTL and Cypress, reducing QA-reported bugs by 30%.",
       "Mentored 2 junior engineers through code reviews and design tradeoff discussions, enabling them to independently own feature verticals.",
-      "Collaborated with the frontend core team on boilerplate improvments."
+      "Collaborated with the frontend core team on boilerplate improvements."
     ],
   },
   {
